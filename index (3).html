@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tristan</title>
+<meta name="description" content="Tristan — Sales Development Representative at Owner.com. UBC Computer Science & Commerce.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --canvas:#ffffff;
+    --paper-alt:#f5f6f3;
+    --ink:#10131a;
+    --mist:#6b7280;
+    --signal:#ff4405;
+    --cobalt:#1e3af1;
+    --line:#e4e6e1;
+    --max:880px;
+  }
+  html.dark{
+    --canvas:#0e1015;
+    --paper-alt:#171a21;
+    --ink:#eef0f3;
+    --mist:#8b909c;
+    --line:#262a33;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  body{
+    background:var(--canvas);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    transition:background 0.25s ease, color 0.25s ease;
+  }
+
+  a{ color:inherit; }
+
+  .wrap{ max-width:var(--max); margin:0 auto; padding:0 28px; }
+
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--signal);
+  }
+
+  h1,h2,h3{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    letter-spacing:-0.01em;
+    line-height:1.1;
+  }
+
+  :focus-visible{ outline:2px solid var(--cobalt); outline-offset:3px; }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:var(--canvas);
+    border-bottom:1px solid var(--line);
+    transition:background 0.25s ease, border-color 0.25s ease;
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    height:60px; font-family:'IBM Plex Mono', monospace; font-size:13.5px;
+  }
+  .logo{ text-decoration:none; }
+  .logo .wave{ margin-right:2px; }
+  nav ul{ list-style:none; display:flex; gap:18px; }
+  nav a{ text-decoration:none; color:var(--ink); }
+  nav a:hover{ color:var(--signal); }
+  .nav-right{ display:flex; align-items:center; gap:18px; }
+  .theme-btn{
+    background:none; border:1px solid var(--line); border-radius:4px;
+    width:30px; height:30px; cursor:pointer; color:var(--ink);
+    display:flex; align-items:center; justify-content:center; font-size:13px;
+  }
+  .theme-btn:hover{ border-color:var(--signal); }
+  .menu-btn{ display:none; background:none; border:none; cursor:pointer; }
+
+  /* ---------- HERO ---------- */
+  .hero{ padding:72px 0 56px; }
+  .hero .wave-big{ font-size:15px; }
+  .hero h1{
+    font-size:clamp(32px, 5vw, 46px);
+    margin:14px 0 22px;
+  }
+  .hero h1 .accent{ color:var(--signal); }
+  .hero p.lede{
+    font-size:16.5px;
+    color:var(--mist);
+    max-width:62ch;
+    margin-bottom:14px;
+  }
+  .hero p.lede a{ border-bottom:1px solid var(--line); text-decoration:none; }
+  .hero p.lede a:hover{ color:var(--signal); border-color:var(--signal); }
+
+  /* ---------- SNAPSHOT ---------- */
+  .snapshot{ border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:var(--paper-alt); }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:9px; padding:18px 0; }
+  .chip{
+    font-family:'IBM Plex Mono', monospace; font-size:12px;
+    padding:6px 12px; background:var(--canvas); border:1px solid var(--line); border-radius:16px;
+    white-space:nowrap; color:var(--ink);
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding:64px 0; }
+  .section-head{ margin-bottom:36px; }
+  .section-head h2{ font-size:26px; margin-top:8px; }
+
+  .reveal{ opacity:0; transform:translateY(14px); transition:opacity 0.5s ease, transform 0.5s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- EXPERIENCE ---------- */
+  .timeline{ display:flex; flex-direction:column; }
+  .role{ padding:24px 0; border-top:1px solid var(--line); }
+  .role:last-child{ border-bottom:1px solid var(--line); }
+  .role-top{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; }
+  .role h3{ font-size:19px; }
+  .role-when{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--mist); white-space:nowrap; }
+  .role-when .now{ color:var(--signal); }
+  .role .org{ font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--cobalt); margin:4px 0 10px; }
+  .role p{ color:var(--mist); max-width:64ch; font-size:14.5px; }
+
+  /* ---------- TOOLKIT ---------- */
+  .toolkit-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+  .tool-card{ background:var(--canvas); padding:26px; }
+  .tool-card .eyebrow{ margin-bottom:12px; display:block; }
+  .tool-card h3{ font-size:17px; margin-bottom:8px; }
+  .tool-card p{ font-size:13.5px; color:var(--mist); }
+  .tool-card ul{ list-style:none; margin-top:12px; display:flex; flex-direction:column; gap:6px; }
+  .tool-card li{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink); }
+  .tool-card li::before{ content:"→ "; color:var(--signal); }
+
+  /* ---------- DISCIPLINE ---------- */
+  .discipline{ background:var(--paper-alt); }
+  .disc-grid{ display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start; }
+  .disc-quote{
+    font-family:'Space Grotesk', sans-serif; font-weight:600;
+    font-size:clamp(19px,2.2vw,24px); line-height:1.35;
+    border-left:3px solid var(--signal); padding-left:20px;
+  }
+  .disc-quote span{ display:block; margin-top:14px; font-family:'IBM Plex Mono', monospace; font-size:11.5px; font-weight:400; color:var(--mist); }
+  .disc-list{ display:flex; flex-direction:column; gap:18px; }
+  .disc-item{ display:flex; gap:14px; align-items:baseline; }
+  .disc-item .mark{ font-family:'IBM Plex Mono', monospace; color:var(--signal); font-size:12px; flex-shrink:0; }
+  .disc-item div h4{ font-family:'Space Grotesk', sans-serif; font-size:15px; margin-bottom:3px; }
+  .disc-item div p{ font-size:13.5px; color:var(--mist); }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{ padding:72px 0 40px; border-top:1px solid var(--line); }
+  .contact-head h2{ font-size:clamp(26px,4vw,38px); }
+  .contact-links{ display:flex; gap:22px; flex-wrap:wrap; margin-top:28px; }
+  .contact-links a{
+    text-decoration:none; font-family:'IBM Plex Mono', monospace; font-size:13.5px;
+    border-bottom:1px solid var(--line); padding-bottom:3px;
+  }
+  .contact-links a:hover{ border-color:var(--signal); color:var(--signal); }
+  .foot-bottom{
+    margin-top:52px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--mist);
+  }
+
+  @media (max-width: 720px){
+    .disc-grid{ grid-template-columns:1fr; }
+    .toolkit-grid{ grid-template-columns:1fr; }
+    nav ul{ display:none; }
+    .menu-btn{ display:block; }
+    .role-top{ flex-direction:column; gap:2px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo"><span class="wave">👋</span>tristan</a>
+    <div class="nav-right">
+      <nav aria-label="Primary">
+        <ul>
+          <li><a href="#experience">experience</a></li>
+          <li><a href="#toolkit">toolkit</a></li>
+          <li><a href="#discipline">discipline</a></li>
+          <li><a href="#contact">contact</a></li>
+        </ul>
+      </nav>
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode">◐</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Toronto, ON</p>
+      <h1>Hi, I'm Tristan<span class="accent">.</span></h1>
+      <p class="lede">I'm a Sales Development Representative at <a href="https://owner.com" target="_blank" rel="noopener">Owner.com</a>, where I help independent restaurant operators run more of their business on their own site instead of the delivery apps'. I studied Computer Science and Commerce at UBC, and I'm bilingual in English and French.</p>
+      <p class="lede">Off the clock, most of my time goes to Brazilian Jiu-Jitsu, distance running, and reading more Stoic philosophy than is probably normal for someone in sales.</p>
+    </div>
+  </section>
+
+  <!-- SNAPSHOT -->
+  <div class="snapshot">
+    <div class="wrap chip-row">
+      <span class="chip">UBC — CS &amp; Commerce</span>
+      <span class="chip">Bilingual — EN / FR</span>
+      <span class="chip">BJJ + Muay Thai</span>
+      <span class="chip">4× Half Marathon</span>
+      <span class="chip">Stoic by discipline</span>
+      <span class="chip">Based in Toronto</span>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Where I've worked</p>
+        <h2>Experience</h2>
+      </div>
+
+      <div class="timeline reveal">
+        <div class="role">
+          <div class="role-top">
+            <h3>Sales Development Representative</h3>
+            <span class="role-when"><span class="now">May 2026 — Present</span></span>
+          </div>
+          <div class="org">Owner.com · Toronto, ON</div>
+          <p>Selling an all-in-one growth platform to independent restaurant operators. Relocated to Toronto to join the team.</p>
+        </div>
+
+        <div class="role">
+          <div class="role-top">
+            <h3>Business Development Intern</h3>
+            <span class="role-when">2025</span>
+          </div>
+          <div class="org">Affinity Group</div>
+          <p>Supported the outbound business development motion — early reps in prospecting and qualification.</p>
+        </div>
+
+        <div class="role">
+          <div class="role-top">
+            <h3>Wealth Management Intern</h3>
+            <span class="role-when">2024</span>
+          </div>
+          <div class="org">Worldsource</div>
+          <p>Worked alongside advisors on client-facing materials and research.</p>
+        </div>
+
+        <div class="role">
+          <div class="role-top">
+            <h3>Bartender</h3>
+            <span class="role-when">2022 — 2024</span>
+          </div>
+          <div class="org">Browns Crafthouse</div>
+          <p>Ran a high-volume bar through undergrad.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLKIT -->
+  <section id="toolkit">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">What's underneath</p>
+        <h2>Toolkit</h2>
+      </div>
+
+      <div class="toolkit-grid reveal">
+        <div class="tool-card">
+          <span class="eyebrow">Education</span>
+          <h3>UBC — CS &amp; Commerce</h3>
+          <p>Dual degree pairing a technical core with business fundamentals.</p>
+          <ul>
+            <li>CPSC 416 — Distributed Systems</li>
+            <li>CPSC 425 — Computer Vision</li>
+            <li>Advanced Relational Databases</li>
+          </ul>
+        </div>
+        <div class="tool-card">
+          <span class="eyebrow">Capstone</span>
+          <h3>Distributed account ledger</h3>
+          <p>Built in Go: primary/backup replication with Raft-inspired leader election.</p>
+          <ul>
+            <li>Go</li>
+            <li>Consensus &amp; replication</li>
+            <li>Fault-tolerant design</li>
+          </ul>
+        </div>
+        <div class="tool-card">
+          <span class="eyebrow">Sales</span>
+          <h3>Full-cycle fundamentals</h3>
+          <p>Outbound prospecting, discovery, competitive positioning, CRM discipline.</p>
+          <ul>
+            <li>Cold outreach &amp; call structure</li>
+            <li>Competitive intelligence</li>
+            <li>Pipeline &amp; CRM hygiene</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISCIPLINE -->
+  <section id="discipline" class="discipline">
+    <div class="wrap disc-grid">
+      <div class="reveal">
+        <p class="disc-quote">
+          You have power over your mind — not outside events. Realize this, and you will find strength.
+          <span>— Marcus Aurelius, a working framework more than a quote on the wall</span>
+        </p>
+      </div>
+      <div class="disc-list reveal">
+        <div class="disc-item">
+          <span class="mark mono">01</span>
+          <div><h4>Brazilian Jiu-Jitsu</h4><p>Ongoing training — problem-solving under pressure, live.</p></div>
+        </div>
+        <div class="disc-item">
+          <span class="mark mono">02</span>
+          <div><h4>Muay Thai</h4><p>Earlier background in striking, carried into a broader combat-sports discipline.</p></div>
+        </div>
+        <div class="disc-item">
+          <span class="mark mono">03</span>
+          <div><h4>Endurance running</h4><p>Four half marathons completed — pacing as a proxy for patience.</p></div>
+        </div>
+        <div class="disc-item">
+          <span class="mark mono">04</span>
+          <div><h4>Stoic philosophy</h4><p>A working lens for everyday decisions, not a hobby shelf.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <footer id="contact">
+    <div class="wrap">
+      <div class="contact-head reveal">
+        <p class="eyebrow">Let's talk</p>
+        <h2>Say hello.</h2>
+      </div>
+      <div class="contact-links reveal">
+        <a href="mailto:your@email.com">your@email.com</a>
+        <a href="https://linkedin.com/in/yourprofile" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/yourhandle" target="_blank" rel="noopener">GitHub</a>
+        <span class="chip" style="border-radius:2px;">Toronto, ON</span>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 Tristan.</span>
+        <span>Last updated August 2026</span>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  // Scroll-reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+
+  // Theme toggle
+  const themeBtn = document.getElementById('themeToggle');
+  const root = document.documentElement;
+  const stored = null; // no localStorage per artifact/browser-storage constraints; session-only toggle
+  let isDark = false;
+  themeBtn.addEventListener('click', () => {
+    isDark = !isDark;
+    root.classList.toggle('dark', isDark);
+    themeBtn.textContent = isDark ? '◑' : '◐';
+  });
+</script>
+
+</body>
+</html>
